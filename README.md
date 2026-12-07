@@ -88,7 +88,7 @@ PCAM 5C (OV5640) → CSI-2 RX → AXI VDMA → /dev/video0
     → GStreamer (JPEG/RTP/UDP) → Windows PC
 ```
 
-`kv260-image`에는 OV5640 드라이버 설정과 VDMA packed YUYV 캡처 패치, 카메라 설정 도구 및 송신용 GStreamer 플러그인이 포함됩니다. `pcam-user.dtsi`는 빌드용 `pl.dtso` 뒤에 include되어 하나의 PL 오버레이로 컴파일됩니다.
+아래는 기존 PCAM 5C/VDMA 구성의 예제입니다. `kv260-image`에는 아직 OV5640 드라이버 설정과 VDMA packed YUYV 캡처 패치, 카메라 설정 도구 및 송신용 GStreamer 플러그인이 포함됩니다. 현재 PL 펌웨어 레시피는 `imx219-user.dtsi`를 빌드용 `pl.dtso` 뒤에 include하여 IMX219 센서와 생성된 PL 파이프라인을 하나의 오버레이로 컴파일합니다. IMX219 구성의 실제 구동에는 커널 드라이버 설정과 아래 캡처 절차도 별도로 맞춰야 합니다.
 
 ### 1. KV260에서 PL 및 카메라 인식 확인
 
